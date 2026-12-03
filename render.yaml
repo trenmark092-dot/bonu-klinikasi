@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bonu-klinika-boti
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Tashkent
+      - key: DB_PATH
+        value: data/bonu.sqlite3
+      - key: CLINIC_ADDRESS
+        value: Manzil administrator tomonidan kiritiladi
+      - key: CLINIC_PHONE
+        value: Telefon administrator tomonidan kiritiladi
+      - key: CLINIC_HOURS
+        value: Dushanba-Shanba 09:00-18:00 (13:00-14:00 tanaffus)
